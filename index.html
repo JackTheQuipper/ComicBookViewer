@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Comic Book Viewer</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <div class="brand">Comic Book Viewer</div>
+      </header>
+
+      <main class="content">
+        <section id="welcome" class="panel">
+          <h1 class="title">Comic Book Viewer</h1>
+          <p class="subtitle">Upload a comic PDF and read it like a real paperback.</p>
+
+          <div class="actions">
+            <label class="uploadButton" for="pdfInput">Upload Comic (PDF Only)</label>
+            <input id="pdfInput" type="file" accept="application/pdf" />
+          </div>
+
+          <div id="error" class="error" hidden></div>
+
+          <div id="progressWrap" class="progressWrap" hidden>
+            <div class="progressLabel" id="progressLabel">Preparing…</div>
+            <div class="progressBar">
+              <div class="progressFill" id="progressFill" style="width: 0%"></div>
+            </div>
+            <div class="progressHint" id="progressHint">Rendering pages in your browser. Large PDFs can take a moment.</div>
+          </div>
+
+          <div id="collection" class="collection">
+            <h2 class="collectionTitle">My Collection</h2>
+            <div id="collectionList" class="collectionList"></div>
+          </div>
+        </section>
+
+        <div id="effectModal" class="modal" hidden>
+          <div class="modalBackdrop" data-close="true"></div>
+          <div class="modalCard" role="dialog" aria-modal="true" aria-label="Print effect selection">
+            <div class="modalTitle">Choose Print Effect</div>
+            <div class="modalBody">
+              <label class="modalLabel" for="effectSelect">Print effect</label>
+              <select id="effectSelect" class="modalSelect">
+                <option value="high">High</option>
+                <option value="low" selected>Low</option>
+                <option value="none">None</option>
+              </select>
+              <div class="modalHint">Low applies a stronger halftone look. None keeps the PDF rendering unchanged.</div>
+            </div>
+            <div class="modalActions">
+              <button id="effectCancel" class="ghost">Cancel</button>
+              <button id="effectContinue" class="primary">Continue</button>
+            </div>
+          </div>
+        </div>
+
+      </main>
+
+      <footer class="footer">
+        <div class="footerText">Client-side viewer. Your PDF stays on your device.</div>
+      </footer>
+    </div>
+
+    <section id="reader" class="reader" hidden>
+      <div class="readerTop">
+        <button id="backBtn" class="ghost">Exit</button>
+        <div class="readerTitle" id="readerTitle">Reader</div>
+        <button id="fullscreenBtn" class="ghost">Fullscreen</button>
+      </div>
+
+      <div class="stage">
+        <div class="bookShadow" aria-hidden="true"></div>
+        <div id="book" class="book" aria-label="Comic book"></div>
+      </div>
+
+      <div class="readerHelp" id="readerHelp">
+        Click near the page edges to turn pages. Drag a corner/edge to flip.
+      </div>
+    </section>
+
+    <!-- Page flip library (UMD) -->
+    <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.min.js"></script>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

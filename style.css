@@ -1,0 +1,420 @@
+:root {
+  --bg: #2b2d31;
+  --panel: rgba(24, 25, 28, 0.72);
+  --panelBorder: rgba(255, 255, 255, 0.08);
+  --text: rgba(255, 255, 255, 0.92);
+  --muted: rgba(255, 255, 255, 0.68);
+  --accent: #ff3b3b;
+  --accent2: #ffd166;
+  --shadow: rgba(0, 0, 0, 0.55);
+}
+
+* { box-sizing: border-box; }
+
+[hidden] {
+  display: none !important;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  background: radial-gradient(1200px 800px at 50% 0%, #343741 0%, var(--bg) 55%);
+  color: var(--text);
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+}
+
+#app {
+  min-height: 100%;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+}
+
+.topbar {
+  padding: 16px 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  background: rgba(20, 20, 22, 0.55);
+  backdrop-filter: blur(10px);
+}
+
+.brand {
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 13px;
+  color: rgba(255,255,255,0.78);
+}
+
+.content {
+  display: grid;
+  place-items: center;
+  padding: 28px 16px;
+}
+
+.panel {
+  width: min(920px, 94vw);
+  border: 1px solid var(--panelBorder);
+  background: var(--panel);
+  border-radius: 18px;
+  padding: 28px;
+  box-shadow: 0 28px 60px var(--shadow);
+}
+
+.title {
+  margin: 0 0 8px;
+  font-size: clamp(28px, 3.4vw, 46px);
+  font-weight: 900;
+  letter-spacing: 0.01em;
+  position: relative;
+}
+
+.title::after {
+  content: "";
+  display: block;
+  height: 4px;
+  width: 110px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  margin-top: 12px;
+}
+
+.subtitle {
+  margin: 14px 0 22px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+#pdfInput {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.uploadButton {
+  cursor: pointer;
+  user-select: none;
+  border-radius: 14px;
+  padding: 14px 16px;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: linear-gradient(180deg, rgba(255, 59, 59, 0.95) 0%, rgba(255, 59, 59, 0.66) 100%);
+  color: white;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  box-shadow: 0 16px 32px rgba(255,59,59,0.2);
+}
+
+.uploadButton:hover {
+  transform: translateY(-1px);
+  filter: saturate(1.06);
+}
+
+.error {
+  margin-top: 16px;
+  border: 1px solid rgba(255, 59, 59, 0.35);
+  background: rgba(255, 59, 59, 0.12);
+  padding: 12px 12px;
+  border-radius: 12px;
+  color: rgba(255,255,255,0.92);
+  line-height: 1.4;
+}
+
+.progressWrap {
+  margin-top: 18px;
+}
+
+.progressLabel {
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.progressBar {
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.08);
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.10);
+}
+
+.progressFill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  transition: width 140ms linear;
+}
+
+.progressHint {
+  margin-top: 10px;
+  color: rgba(255,255,255,0.65);
+  font-size: 13px;
+}
+
+.collection {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+.collectionTitle {
+  margin: 0 0 10px;
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.78);
+  font-weight: 900;
+}
+
+.collectionList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+}
+
+.collectionItem {
+  cursor: pointer;
+  border-radius: 14px;
+  padding: 12px 12px;
+  border: 1px solid rgba(255,255,255,0.10);
+  background: rgba(255,255,255,0.06);
+}
+
+.collectionItem:hover {
+  background: rgba(255,255,255,0.09);
+}
+
+.collectionName {
+  font-weight: 800;
+  color: rgba(255,255,255,0.90);
+  line-height: 1.3;
+}
+
+.collectionMeta {
+  margin-top: 6px;
+  font-size: 12px;
+  color: rgba(255,255,255,0.62);
+}
+
+.reader {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  width: 100vw;
+  height: 100vh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 12px;
+  padding: 14px 14px;
+  background: radial-gradient(1200px 800px at 50% 0%, #343741 0%, var(--bg) 55%);
+}
+
+.readerTop {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+}
+
+.readerTitle {
+  text-align: center;
+  color: rgba(255,255,255,0.80);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  font-size: 12px;
+}
+
+.ghost {
+  cursor: pointer;
+  border-radius: 12px;
+  padding: 10px 12px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.10);
+  color: rgba(255,255,255,0.86);
+  font-weight: 700;
+}
+
+.ghost:hover {
+  background: rgba(255,255,255,0.09);
+}
+
+.primary {
+  cursor: pointer;
+  border-radius: 12px;
+  padding: 10px 12px;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: linear-gradient(180deg, rgba(255, 59, 59, 0.95) 0%, rgba(255, 59, 59, 0.66) 100%);
+  color: rgba(255,255,255,0.95);
+  font-weight: 800;
+}
+
+.primary:hover {
+  filter: saturate(1.06);
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+}
+
+.modalBackdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  backdrop-filter: blur(6px);
+}
+
+.modalCard {
+  position: relative;
+  width: min(520px, 92vw);
+  margin: 12vh auto 0;
+  border-radius: 18px;
+  border: 1px solid rgba(255,255,255,0.10);
+  background: rgba(20, 20, 22, 0.92);
+  box-shadow: 0 30px 80px rgba(0,0,0,0.55);
+  padding: 16px;
+}
+
+.modalTitle {
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  margin-bottom: 10px;
+}
+
+.modalBody {
+  display: grid;
+  gap: 8px;
+}
+
+.modalLabel {
+  font-size: 12px;
+  color: rgba(255,255,255,0.72);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.modalSelect {
+  width: 100%;
+  border-radius: 12px;
+  padding: 10px 12px;
+  border: 1px solid rgba(255,255,255,0.14);
+  background: #ffffff;
+  color: #111111;
+  outline: none;
+}
+
+.modalSelect option {
+  color: #111111;
+}
+
+.modalHint {
+  font-size: 12px;
+  color: rgba(255,255,255,0.62);
+  line-height: 1.45;
+}
+
+.modalActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  padding: 0;
+  --book-w: min(1120px, 96vw);
+  --book-h: min(740px, 78vh);
+}
+
+.bookShadow {
+  position: absolute;
+  width: var(--book-w);
+  height: var(--book-h);
+  border-radius: 26px;
+  background: radial-gradient(closest-side, rgba(0,0,0,0.0) 0%, rgba(0,0,0,0.45) 82%, rgba(0,0,0,0.65) 100%);
+  filter: blur(10px);
+  opacity: 0.75;
+  pointer-events: none;
+  transform: translateY(14px);
+}
+
+.book {
+  position: relative;
+  width: var(--book-w);
+  height: var(--book-h);
+  border-radius: 18px;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(10,10,12,0.52), rgba(10,10,12,0.25));
+  border: 1px solid rgba(255,255,255,0.10);
+  box-shadow: 0 30px 80px rgba(0,0,0,0.55);
+}
+
+/* st-pageflip injects pages; this helps them look like paper */
+.page {
+  background: #f3efe6;
+  border-radius: 2px;
+}
+
+.pageInner {
+  width: 100%;
+  height: 100%;
+  padding: 0.12in;
+}
+
+.page--cover .pageInner {
+  padding: 0;
+}
+
+.page img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* Fullscreen: make the book use the whole screen */
+#reader:fullscreen {
+  width: 100vw;
+  height: 100vh;
+}
+
+#reader:fullscreen .stage {
+  min-height: calc(100vh - 64px);
+  padding: 0;
+}
+
+#reader:fullscreen .book,
+#reader:fullscreen .bookShadow {
+  width: 100vw;
+  height: calc(100vh - 64px);
+  border-radius: 0;
+}
+
+.readerHelp {
+  text-align: center;
+  color: rgba(255,255,255,0.62);
+  font-size: 13px;
+}
+
+.footer {
+  padding: 14px 20px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  color: rgba(255,255,255,0.55);
+  background: rgba(20, 20, 22, 0.55);
+}
+
+.footerText {
+  font-size: 12px;
+}
